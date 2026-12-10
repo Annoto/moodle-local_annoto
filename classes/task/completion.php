@@ -125,7 +125,9 @@ class completion extends \core\task\scheduled_task {
                     // TRACE: mtrace('AnnotoCompletionTask: Updating completion state for user '
                     // . $userid . ' to COMPLETION_COMPLETE');.
                     $completion->update_state($cm, \COMPLETION_COMPLETE, $userid);
-                } else if (!$completed && $completionstate > \COMPLETION_INCOMPLETE) {
+                } else if (!$completed && $completionstate > \COMPLETION_INCOMPLETE && is_null($currentdata->overrideby)) {
+                    // A completion set manually by a teacher (overrideby) is kept: the downgrade below
+                    // passes override=true, which would bypass core's guard for overridden completions.
                     // TRACE: mtrace('AnnotoCompletionTask: Updating completion
                     // state for user ' . $userid . ' to COMPLETION_INCOMPLETE');.
                     // Need to set override param to true, otherwise completion will not be updated.
