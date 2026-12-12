@@ -24,7 +24,7 @@
 
 $string['activitycompletion_enable'] = 'Activează finalizarea activității Annoto';
 $string['activitycompletion_enabledesc'] = 'Dacă este activată această opțiune, finalizarea activității Annoto va fi disponibilă în setările pentru pagină, etichetă, h5p, hvp și activitatea Kaltura';
-$string['activitycompletion_settings'] = 'Finalizare activitate (Beta)';
+$string['activitycompletion_settings'] = 'Finalizare activitate';
 $string['addingdashboard'] = 'Adaugă la toate cursurile';
 $string['addingdashboard_desc'] = 'Dacă este activat, panoul de bord Annoto va fi adăugat automat la toate cursurile. Dacă este dezactivat, panoul de bord Annoto poate fi adăugat manual din  “+ Adaugă o activitate sau o resursă” la cursul dorit';
 $string['annoto:managementdashboard'] = 'Accesează tabloul de bord Annoto';
