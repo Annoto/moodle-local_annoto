@@ -60,6 +60,10 @@ $string['externaltoolsettings'] = 'Annoto dashboard (LTI)';
 $string['lti_activity_name'] = 'Annoto Dashboard';
 $string['managementdashboard'] = 'Dashboard manager roles';
 $string['managementdashboard_desc'] = 'Specify who is allowed to access Annoto dashboard';
+$string['dashboardcourses'] = 'Add only to these courses';
+$string['dashboardcourses_desc'] = 'Course short names or ID numbers, one per line or comma separated. When this list or the category list below is filled in, the Annoto dashboard is added automatically only to the listed courses and to the courses in the listed categories. Leave both empty to add it to all the courses.';
+$string['dashboardcategories'] = 'Add only to courses in these categories';
+$string['dashboardcategories_desc'] = 'Course category ids, comma separated. Courses in their subcategories are included.';
 
 // Annoto settings.
 $string['appsetingsheading'] = 'Annoto settings';

@@ -60,6 +60,10 @@ $string['externaltoolsettings'] = 'לוח הבקרה של Annoto (LTI)';
 $string['lti_activity_name'] = 'לוח הבקרה של Annoto';
 $string['managementdashboard'] = 'תפקידי מנהל לוח הבקרה';
 $string['managementdashboard_desc'] = 'ציין מי רשאי לגשת ללוח הבקרה של Annoto';
+$string['dashboardcourses'] = 'הוסף רק לקורסים אלה';
+$string['dashboardcourses_desc'] = 'שמות מקוצרים או מספרי זיהוי של קורסים, אחד בכל שורה או מופרדים בפסיקים. כאשר רשימה זו או רשימת הקטגוריות שלמטה מלאה, לוח הבקרה של Annoto יתווסף אוטומטית רק לקורסים הרשומים ולקורסים שבקטגוריות הרשומות. השאירו את שתיהן ריקות כדי להוסיף אותו לכל הקורסים.';
+$string['dashboardcategories'] = 'הוסף רק לקורסים בקטגוריות אלה';
+$string['dashboardcategories_desc'] = 'מזהי קטגוריות קורסים, מופרדים בפסיקים. קורסים בתתי-הקטגוריות שלהן נכללים.';
 
 // Annoto settings.
 $string['appsetingsheading'] = 'הגדרות Annoto';
