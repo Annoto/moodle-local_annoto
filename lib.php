@@ -478,6 +478,52 @@ function local_annoto_get_jsparam($courseid, $modid) {
 
 
 /**
+ * Split a list setting into its trimmed, non-empty items: one per line or comma separated.
+ *
+ * @param string|null $value the setting value.
+ * @return string[]
+ */
+function local_annoto_split_list_setting($value) {
+    $items = preg_split('/[\r\n,]+/', (string)$value);
+    return array_values(array_filter(array_map('trim', $items), function ($item) {
+        return $item !== '';
+    }));
+}
+
+/**
+ * Whether the Annoto dashboard may be added automatically to a course.
+ *
+ * With no courses and no categories listed in the settings it is added to every course. Otherwise
+ * only to a listed course (by short name or ID number) or to a course in a listed category or in
+ * one of its subcategories (by category id).
+ *
+ * @param stdClass $course the course.
+ * @param stdClass $settings the plugin settings.
+ * @return bool
+ */
+function local_annoto_is_dashboard_autoadd_course($course, $settings) {
+    $courses = array_map('core_text::strtolower', local_annoto_split_list_setting($settings->dashboardcourses ?? ''));
+    $categoryids = array_filter(array_map('intval', local_annoto_split_list_setting($settings->dashboardcategories ?? '')));
+    if (!$courses && !$categoryids) {
+        return true;
+    }
+    foreach ([$course->shortname ?? '', $course->idnumber ?? ''] as $identifier) {
+        if ($identifier !== '' && in_array(core_text::strtolower($identifier), $courses, true)) {
+            return true;
+        }
+    }
+    if (!$categoryids || empty($course->category)) {
+        return false;
+    }
+    $category = core_course_category::get($course->category, IGNORE_MISSING, true);
+    if (!$category) {
+        return false;
+    }
+    $coursecategoryids = array_map('intval', array_merge($category->get_parents(), [$category->id]));
+    return (bool)array_intersect($categoryids, $coursecategoryids);
+}
+
+/**
  * Adds module specific settings to the settings block
  *
  * @param settings_navigation $settingsnav The settings navigation object
@@ -542,7 +588,7 @@ function local_annoto_extend_settings_navigation(settings_navigation $settingsna
     // Create a dashboard instance if not available.
     // If the dashboard is available, add a navigation button to the settings block, even if addingdashboard is false.
     if (!$cm = local_annoto_get_lti_course_module($ltitool)) {
-        if (!$settings->addingdashboard) {
+        if (!$settings->addingdashboard || !local_annoto_is_dashboard_autoadd_course($PAGE->course, $settings)) {
             return;
         }
         if (!$cm = local_annoto_create_lti_course_module($ltitool)) {
