@@ -41,7 +41,7 @@ if (!defined('DEFAULTHEIGHT')) {
 }
 
 if (!defined('LOCAL_ANNOTO_TOP_OF_BODY_THEMES')) {
-    define('LOCAL_ANNOTO_TOP_OF_BODY_THEMES', 'lambda,adaptable,academi');
+    define('LOCAL_ANNOTO_TOP_OF_BODY_THEMES', 'lambda,adaptable,academi,edumy');
 }
 
 require_once($CFG->libdir . '/completionlib.php');
