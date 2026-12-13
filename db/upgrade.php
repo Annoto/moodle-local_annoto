@@ -85,5 +85,14 @@ function xmldb_local_annoto_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2024011600, 'local', 'annoto');
     }
 
+    if ($oldversion < 2026121400) {
+        // The embed default size settings were removed: embeds now follow the Media players default size of Moodle.
+        unset_config('embedwidth', 'local_annoto');
+        unset_config('embedheight', 'local_annoto');
+
+        // Annoto savepoint reached.
+        upgrade_plugin_savepoint(true, 2026121400, 'local', 'annoto');
+    }
+
     return true;
 }
