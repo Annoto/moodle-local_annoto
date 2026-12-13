@@ -72,6 +72,7 @@ function local_annoto_before_standard_top_of_body_html() {
     if ($html !== '') {
         local_annoto_kaltura_hook_emitted(true);
     }
+    $html .= local_annoto_manual_completion_css_html();
     // Prevent callback loading for all themes except those:.
     $themes = explode(',', LOCAL_ANNOTO_TOP_OF_BODY_THEMES);
     if (in_array($PAGE->theme->name, $themes)) {
@@ -154,6 +155,53 @@ function local_annoto_kaltura_hook_html() {
     $jsrev = isset($CFG->jsrev) ? (int)$CFG->jsrev : 1;
     $rev = $jsrev > 0 ? $jsrev : time();
     return html_writer::script('', new moodle_url('/local/annoto/initkaltura.js', ['rev' => $rev]));
+}
+
+/**
+ * Style that hides Moodle's manual "Mark as done" button of the course's activities with Annoto completion.
+ *
+ * Annoto completion stores the course module's completion as annoto_completion::COMPLETION_TRACKING_AUTOMATIC,
+ * which Moodle core does not know: its completion templates treat anything that is not automatic as manual
+ * and render the "Mark as done" button, whose click then fails since the activity has no manual completion.
+ * The bundle renders the Annoto conditions in the completion area instead; this style keeps the button off
+ * the activity and course pages from the first paint, also where the bundle does not run (e.g. the
+ * activity has no video). Emitted at the top of the body, so it covers every theme.
+ *
+ * @return string HTML fragment, empty when the page has no such activity.
+ */
+function local_annoto_manual_completion_css_html() {
+    global $DB, $COURSE;
+
+    if (empty($COURSE->id) || $COURSE->id == SITEID || !local_annoto_is_target_page() || !local_annoto_is_configured()) {
+        return '';
+    }
+    $cmids = $DB->get_fieldset_select(
+        'course_modules',
+        'id',
+        'course = :courseid AND completion = :completion',
+        ['courseid' => $COURSE->id, 'completion' => annoto_completion::COMPLETION_TRACKING_AUTOMATIC]
+    );
+    return local_annoto_manual_completion_css($cmids);
+}
+
+/**
+ * Style element hiding the manual completion button of the given course modules.
+ *
+ * @param int[] $cmids course module ids
+ * @return string HTML fragment, empty when there are no course modules.
+ */
+function local_annoto_manual_completion_css(array $cmids) {
+    if (empty($cmids)) {
+        return '';
+    }
+    $selectors = array_map(function ($cmid) {
+        return '[data-action="toggle-manual-completion"][data-cmid="' . (int)$cmid . '"]';
+    }, $cmids);
+    return html_writer::tag(
+        'style',
+        implode(",\n", $selectors) . ' { display: none !important; }',
+        ['data-annoto' => 'manual-completion']
+    );
 }
 
 /**
