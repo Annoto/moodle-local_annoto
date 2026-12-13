@@ -58,7 +58,7 @@ class provider implements
             'email' => 'privacy:metadata:annoto_lti_embed:email',
             'roles' => 'privacy:metadata:annoto_lti_embed:roles',
             'courseid' => 'privacy:metadata:annoto_lti_embed:courseid',
-          ], 'privacy:metadata:annoto_lti_embed');
+        ], 'privacy:metadata:annoto_lti_embed');
 
         // Usage telemetry: when enabled, non-personal site information (URL, name,
         // versions, region, aggregate counts) is sent to Annoto via Google Analytics
