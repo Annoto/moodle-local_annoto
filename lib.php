@@ -337,6 +337,7 @@ function local_annoto_get_completion_modtypes() {
         'h5pactivity',
         'kalvidres',
         'lti',
+        'oublog',
     ];
 }
 
