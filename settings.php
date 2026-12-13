@@ -138,6 +138,14 @@ if ($hassiteconfig) {
         1
     ));
 
+    // Prefix the course name sent to Annoto with its category.
+    $settings->add(new admin_setting_configcheckbox(
+        'local_annoto/groupcategoryprefix',
+        get_string('groupcategoryprefix', 'local_annoto'),
+        get_string('groupcategoryprefix_desc', 'local_annoto'),
+        0
+    ));
+
     // Moderators Roles.
     $settings->add(new local_annoto_admin_setting_custompickroles(
         'local_annoto/moderatorroles',
