@@ -683,12 +683,20 @@ function local_annoto_set_jslog($log = '') {
     $version = $plugininfo->versiondb;
     $release = $plugininfo->release;
 
-    $jscode = "(function () {
-        console.dir('AnnotoBackend: Moodle version " . $CFG->release . "');
-        console.dir('AnnotoBackend: Plugin version " . $release . ' - ' . $version . "');
-        console.dir('AnnotoBackend: theme " . $themename . "');
-        console.dir('AnnotoBackend: " . $log . "');
-    }());";
+    // Encode every value as a JS string literal: theme names and release strings may contain quotes,
+    // and all inline AMD code shares one <script> block, so a syntax error here breaks other page JS.
+    $jsonflags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE;
+    $messages = [
+        'AnnotoBackend: Moodle version ' . $CFG->release,
+        'AnnotoBackend: Plugin version ' . $release . ' - ' . $version,
+        'AnnotoBackend: theme ' . $themename,
+        'AnnotoBackend: ' . $log,
+    ];
+    $jscode = "(function () {\n";
+    foreach ($messages as $message) {
+        $jscode .= '        console.dir(' . json_encode((string) $message, $jsonflags) . ");\n";
+    }
+    $jscode .= '    }());';
     $PAGE->requires->js_amd_inline($jscode);
 }
 
