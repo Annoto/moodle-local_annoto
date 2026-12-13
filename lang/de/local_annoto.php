@@ -24,7 +24,7 @@
 
 $string['activitycompletion_enable'] = 'Annoto-Aktivitätsabschluss aktivieren';
 $string['activitycompletion_enabledesc'] = 'Wenn diese Einstellung aktiviert ist, ist der Annoto-Aktivitätsabschluss in Seiten-, Label-, Annoto-LTI-, h5p-, hvp- und Kaltura-Aktivitätseinstellungen verfügbar';
-$string['activitycompletion_settings'] = 'Aktivitätsabschluss (Beta)';
+$string['activitycompletion_settings'] = 'Aktivitätsabschluss';
 $string['addingdashboard'] = 'Zu allen Kursen hinzufügen';
 $string['addingdashboard_desc'] = 'Wenn diese Einstellung aktiviert ist, wird das Annoto-Dashboard automatisch zu allen Kursen hinzugefügt.
 Wenn diese Einstellung nicht aktiviert ist, kann das Annoto-Dashboard manuell über „+ Aktivität oder Ressource hinzufügen” zum gewünschten Kurs hinzugefügt werden.
